@@ -1,0 +1,565 @@
+{
+ "repos": {
+  "mcp-postgres": {
+   "tier": 1,
+   "desc": "MCP server that lets an AI agent do real PostgreSQL administration — it discovers live databases across Kubernetes clusters (CNPG, Zalando, Bitnami), pulls credentials from Vault, and exposes query, audit and schema tools to Claude, Codex or Cursor.",
+   "tags": [
+    "rust",
+    "mcp",
+    "postgres",
+    "kubernetes"
+   ],
+   "lang": "Rust",
+   "rank": 1
+  },
+  "budget-exporter": {
+   "tier": 1,
+   "desc": "Cross-browser extension (Manifest V3) that turns a bank statement page into a reviewed, YNAB-ready CSV. Every rule runs locally — no AI, no remote processing. Reads Desjardins accounts, Desjardins credit cards and Koho.",
+   "tags": [
+    "webextension",
+    "privacy",
+    "fintech"
+   ],
+   "lang": "JavaScript",
+   "rank": 2
+  },
+  "nginx-quic": {
+   "tier": 1,
+   "desc": "NGINX built with the QUIC/HTTP3 patches, published nightly to Docker Hub. The workflow resolves the next Alpine/NGINX/quictls combination, skips the run if that tag already exists, and rewrites its own README table with the versions and build timestamps.",
+   "tags": [
+    "nginx",
+    "http3",
+    "ci",
+    "docker"
+   ],
+   "lang": "PowerShell",
+   "rank": 3
+  },
+  "benchmarkcopyfile": {
+   "tier": 1,
+   "desc": "Six ways to copy a file in Java, measured against each other on a 1 GiB file: classic streams, FileChannel.transferTo and transferFrom, Commons IO, a memory-mapped MappedByteBuffer, and chunked direct ByteBuffers. Each stage is timed separately.",
+   "tags": [
+    "java",
+    "nio",
+    "benchmark"
+   ],
+   "lang": "Java",
+   "rank": 4
+  },
+  "java-modern-concurrency": {
+   "tier": 1,
+   "desc": "Working examples of the concurrency features that landed from JDK 22 onwards. Built on preview APIs — read them, don't ship them.",
+   "tags": [
+    "java",
+    "concurrency",
+    "jdk22"
+   ],
+   "lang": "Java",
+   "rank": 5
+  },
+  "javascan": {
+   "tier": 2,
+   "desc": "A shell for finding class names inside jars and zips. You cd around a directory tree and type search — no flags to memorise, recursive by default.",
+   "tags": [
+    "java",
+    "cli"
+   ],
+   "lang": "Java",
+   "rank": 99
+  },
+  "choco-gaphor": {
+   "tier": 2,
+   "desc": "Chocolatey package for the Gaphor modelling tool.",
+   "tags": [
+    "windows",
+    "chocolatey"
+   ],
+   "lang": "PowerShell",
+   "rank": 99
+  },
+  "file-scanner": {
+   "tier": 2,
+   "desc": "Fast full-text search across a directory of files.",
+   "tags": [
+    "java",
+    "cli"
+   ],
+   "lang": "Java",
+   "rank": 99
+  },
+  "utserver": {
+   "tier": 2,
+   "desc": "Unreal Tournament 99 dedicated server setup.",
+   "tags": [
+    "gameserver",
+    "shell"
+   ],
+   "lang": "Shell",
+   "rank": 99
+  },
+  "spark-standalone-docker": {
+   "tier": 2,
+   "desc": "Spark standalone workers in containers.",
+   "tags": [
+    "spark",
+    "docker"
+   ],
+   "lang": "PowerShell",
+   "rank": 99
+  },
+  "hashpreimage": {
+   "tier": 2,
+   "desc": "Preimage search against hash digests.",
+   "tags": [
+    "java",
+    "crypto"
+   ],
+   "lang": "Java",
+   "rank": 99
+  },
+  "cs_healthcheck": {
+   "tier": 2,
+   "desc": "Health check tooling.",
+   "tags": [
+    "ops"
+   ],
+   "lang": "Makefile",
+   "rank": 99
+  },
+  "informationunit": {
+   "tier": 2,
+   "desc": "A proper type for quantities of data. Handles both binary (kibi, mebi, gibi) and decimal (kilo, mega, giga) scales, and data over time — in the spirit of JSR-310 for dates and JSR-354 for money.",
+   "tags": [
+    "java",
+    "api-design"
+   ],
+   "lang": "Java",
+   "rank": 99
+  },
+  "docker-zookeeper": {
+   "tier": 2,
+   "desc": "Zookeeper 3.5.5 built from source rather than pulled from the official image, with logs, data and config split into bindable directories and tracing turned up. Made for a single dev instance you can actually inspect.",
+   "tags": [
+    "docker",
+    "zookeeper"
+   ],
+   "lang": "Dockerfile",
+   "rank": 99
+  },
+  "flux-starwars": {
+   "tier": 2,
+   "desc": "A non-blocking Spring WebFlux service over the public Star Wars API, storing planets in MongoDB and counting film appearances on read. Built to show backpressure and Project Reactor in a real request path.",
+   "tags": [
+    "spring",
+    "reactor",
+    "webflux"
+   ],
+   "lang": "Java",
+   "rank": 99
+  },
+  "gradle-plugin-maven-pass": {
+   "tier": 2,
+   "desc": "Gradle plugin that injects the first username and password it finds in your Maven settings.xml, so credentials live in one place.",
+   "tags": [
+    "gradle",
+    "maven"
+   ],
+   "lang": "Groovy",
+   "rank": 99
+  },
+  "TwitterDesktop": {
+   "tier": 3,
+   "desc": "Posts activity from your desktop to Twitter.",
+   "tags": [],
+   "lang": "Java",
+   "rank": 99
+  },
+  "javahistory": {
+   "tier": 3,
+   "desc": "A short walk through the history of the JDK.",
+   "tags": [],
+   "lang": "Java",
+   "rank": 99
+  },
+  "perceptron": {
+   "tier": 3,
+   "desc": "Hand-rolled deep learning experiments.",
+   "tags": [],
+   "lang": "Java",
+   "rank": 99
+  },
+  "lua-lab": {
+   "tier": 3,
+   "desc": "Exercises from Programming in Lua, 4th edition.",
+   "tags": [],
+   "lang": "Lua",
+   "rank": 99
+  },
+  "distributed-command": {
+   "tier": 3,
+   "desc": "Command pattern across distributed nodes.",
+   "tags": [],
+   "lang": "Java",
+   "rank": 99
+  },
+  "maven-archetypes": {
+   "tier": 3,
+   "desc": "Project archetypes for bootstrapping Maven builds.",
+   "tags": [],
+   "lang": "Java",
+   "rank": 99
+  },
+  "pythonimpact": {
+   "tier": 3,
+   "desc": "Bulk-downloads SVN projects matched against a list of impacted strings.",
+   "tags": [],
+   "lang": "Python",
+   "rank": 99
+  },
+  "nodejs-upload": {
+   "tier": 3,
+   "desc": "File upload sample in Node.",
+   "tags": [],
+   "lang": "JavaScript",
+   "rank": 99
+  },
+  "python-regex-processor": {
+   "tier": 3,
+   "desc": "Regex processing scratchpad.",
+   "tags": [],
+   "lang": "Python",
+   "rank": 99
+  },
+  "ios-juros-compostos": {
+   "tier": 3,
+   "desc": "Compound interest calculator — first steps in iOS.",
+   "tags": [],
+   "lang": "Objective-C",
+   "rank": 99
+  },
+  "ios-raw-gps": {
+   "tier": 3,
+   "desc": "Raw GPS readings on iOS in Objective-C.",
+   "tags": [],
+   "lang": "Objective-C",
+   "rank": 99
+  }
+ },
+ "gists": {
+  "gistfile1.txt": {
+   "cat": "nix",
+   "desc": "Prompt Maroto (put this on .bashrc file)",
+   "pinned": false
+  },
+  "choco-upgrade-log.ps1": {
+   "cat": "win",
+   "desc": "Windows Choco Update Daily Schedule",
+   "pinned": false
+  },
+  "azure_nsg_winget.tf": {
+   "cat": "keys",
+   "desc": "NSG Rule - Microsoft Store Winget",
+   "pinned": false
+  },
+  "PowerShellProfiles.ps1": {
+   "cat": "win",
+   "desc": "Profiles that keep PowerShell 5 and 7 behaving consistently.",
+   "pinned": false
+  },
+  "kubectl.sh": {
+   "cat": "cloud",
+   "desc": "Working kubectl cheat sheet.",
+   "pinned": false
+  },
+  "android-sdk-bootsrap.ps1": {
+   "cat": "win",
+   "desc": "Install Android SDK, cmdline, set enviroment variables and path",
+   "pinned": false
+  },
+  "install_packages.ps1": {
+   "cat": "win",
+   "desc": "Packages to Mount Machine",
+   "pinned": false
+  },
+  "setup-linux.sh": {
+   "cat": "nix",
+   "desc": "Setup linux for beginning",
+   "pinned": false
+  },
+  "iscsi.conf": {
+   "cat": "nix",
+   "desc": "Install and use iSCSI in vim1s Khada",
+   "pinned": false
+  },
+  "resize.sh": {
+   "cat": "nix",
+   "desc": "Resizes an LVM volume.",
+   "pinned": false
+  },
+  "count.awk": {
+   "cat": "data",
+   "desc": "GROUP BY / COUNT over any text stream, in awk.",
+   "pinned": true
+  },
+  "lets.sh": {
+   "cat": "keys",
+   "desc": "Let's encrypt",
+   "pinned": false
+  },
+  "install-portforwards.sh": {
+   "cat": "nix",
+   "desc": "",
+   "pinned": false
+  },
+  "mysql_used_memory.sql": {
+   "cat": "data",
+   "desc": "Reports actual memory in use by MySQL 8.",
+   "pinned": false
+  },
+  "softethervpn_setup.sh": {
+   "cat": "keys",
+   "desc": "Complete SoftEther VPN install on Ubuntu.",
+   "pinned": false
+  },
+  "heroes_ordered.R": {
+   "cat": "data",
+   "desc": "",
+   "pinned": false
+  },
+  "aws_orphan_snapshots.py": {
+   "cat": "cloud",
+   "desc": "Finds EBS snapshots with no AMI attached — the ones quietly billing you (Boto3).",
+   "pinned": true
+  },
+  "find_executable.PS1": {
+   "cat": "win",
+   "desc": "Finds an executable anywhere on PATH, from PowerShell.",
+   "pinned": false
+  },
+  "move_structure.ps1": {
+   "cat": "win",
+   "desc": "Moves matched files while preserving their directory structure.",
+   "pinned": false
+  },
+  "ps_users.sh": {
+   "cat": "nix",
+   "desc": "Memory use broken down by user.",
+   "pinned": false
+  },
+  "linux_redirect_syslog.sh": {
+   "cat": "nix",
+   "desc": "Output log to syslog in linux (init.d scripts)",
+   "pinned": false
+  },
+  "bash-separated-params.sh": {
+   "cat": "nix",
+   "desc": "",
+   "pinned": false
+  },
+  "mount_ec2_ephemeral.sh": {
+   "cat": "cloud",
+   "desc": "Mounts ephemeral NVMe disks on EC2 Nitro instances at boot.",
+   "pinned": true
+  },
+  "xcode_uninstall.sh": {
+   "cat": "nix",
+   "desc": "Remove Xcode",
+   "pinned": false
+  },
+  "slack.sh": {
+   "cat": "misc",
+   "desc": "Shell/Bash script for sending slack messages.",
+   "pinned": false
+  },
+  "path_environment.ps": {
+   "cat": "win",
+   "desc": "Set path environment on windows powershell",
+   "pinned": false
+  },
+  "symb_notepad.ps": {
+   "cat": "win",
+   "desc": "Create symbolic link to notepad++ on windows",
+   "pinned": false
+  },
+  "test.spark.scala": {
+   "cat": "data",
+   "desc": "Scala test",
+   "pinned": false
+  },
+  "dump-java.sh": {
+   "cat": "jvm",
+   "desc": "Full diagnostic dump of a running JVM using the JDK's own tooling.",
+   "pinned": true
+  },
+  "pokemongo-graph.neo4j": {
+   "cat": "data",
+   "desc": "Pokémon Go type relationships modelled as a Neo4j graph.",
+   "pinned": false
+  },
+  "spendee_downloadbutton_csv.js": {
+   "cat": "misc",
+   "desc": "Greasemonkey script that adds a CSV download button to spendee.com.",
+   "pinned": false
+  },
+  "lambda-exception-consumer.java": {
+   "cat": "jvm",
+   "desc": "Consumer handling exception",
+   "pinned": false
+  },
+  "mac_flutter_proto.sh": {
+   "cat": "nix",
+   "desc": "Install Protobuf at flutter on Mac",
+   "pinned": false
+  },
+  "listfiles.awk": {
+   "cat": "data",
+   "desc": "Sums the size of every file in the current directory, in kibibytes.",
+   "pinned": false
+  },
+  "jdkuncompresswin.cmd": {
+   "cat": "jvm",
+   "desc": "",
+   "pinned": false
+  },
+  "generate_pks_company_keyrings.sh": {
+   "cat": "keys",
+   "desc": "Generates the whole chain in one pass: private key, public key, SHA1 and SHA256 certificates, and both a bare and a company-wide PKCS12 keyring.",
+   "pinned": true
+  },
+  "installdevbit.sh": {
+   "cat": "cloud",
+   "desc": "Dev machine ec2",
+   "pinned": false
+  },
+  "Exercise 6.4.lua": {
+   "cat": "misc",
+   "desc": "Programming in Lua 4th edition. Chapter 6: Functions",
+   "pinned": false
+  },
+  "get-latest-tag-on-git.sh": {
+   "cat": "git",
+   "desc": "Getting latest tag on git repository",
+   "pinned": false
+  },
+  "issue-certificate.ssh": {
+   "cat": "keys",
+   "desc": "End-to-end path from key to PKCS12 file ready for Tomcat.",
+   "pinned": false
+  },
+  "git-delete-without-upstream.sh": {
+   "cat": "git",
+   "desc": "Script to delete branches without remote upstream",
+   "pinned": false
+  },
+  "oracle_freespace.sql": {
+   "cat": "data",
+   "desc": "Free space per Oracle tablespace.",
+   "pinned": false
+  },
+  "property_facility.groovy": {
+   "cat": "jvm",
+   "desc": "Facility to read and write scaped values to properties file",
+   "pinned": false
+  },
+  "groupjar.sh": {
+   "cat": "jvm",
+   "desc": "Counts and sorts jar files grouped by directory.",
+   "pinned": false
+  },
+  "heatmap.sh": {
+   "cat": "git",
+   "desc": "Ranks the most-churned files in a git repository — where the real maintenance cost lives.",
+   "pinned": true
+  },
+  "docker-cleanup-resources.md": {
+   "cat": "cloud",
+   "desc": "The commands that actually reclaim disk: containers, images, volumes and networks.",
+   "pinned": true
+  },
+  "zip.py": {
+   "cat": "misc",
+   "desc": "Very simple command line zip with python",
+   "pinned": false
+  },
+  "git-rewrite-source-target.sh": {
+   "cat": "git",
+   "desc": "Rewrites author and committer name, email and date on a target commit using the values from a source commit.",
+   "pinned": true
+  },
+  "git-branches-by-commit-date.sh": {
+   "cat": "git",
+   "desc": "List remote Git branches with last commit author and date, sorted",
+   "pinned": false
+  },
+  "ReferenceToConstructor.java": {
+   "cat": "jvm",
+   "desc": "Java 8 method references — constructor, static and instance forms, annotated.",
+   "pinned": false
+  },
+  "extract_cert_keystore.sh": {
+   "cat": "keys",
+   "desc": "Exports a certificate and its private key out of a JKS keystore.",
+   "pinned": false
+  },
+  "char-donot-repeat.py": {
+   "cat": "misc",
+   "desc": "Do not repeat chars in python",
+   "pinned": false
+  },
+  "GMapV2Direction.java": {
+   "cat": "jvm",
+   "desc": "How to obtain directions from code to destiny, using google maps api.",
+   "pinned": false
+  },
+  "ProblemaBobo.java": {
+   "cat": "jvm",
+   "desc": "",
+   "pinned": false
+  },
+  "MemoryPropertyBuilder.java": {
+   "cat": "jvm",
+   "desc": "Builds a properties file entirely in memory, builder-style.",
+   "pinned": false
+  },
+  "config-ddwrt-rw.sh": {
+   "cat": "nix",
+   "desc": "Config Read Write mode in DD WRT Router",
+   "pinned": false
+  },
+  "change-jvm.sh": {
+   "cat": "jvm",
+   "desc": "Change jvm in your enviroment",
+   "pinned": false
+  },
+  "Ipc2014ProblemA.java": {
+   "cat": "jvm",
+   "desc": "ICPC 2014 World Finals, problem A.",
+   "pinned": false
+  },
+  "EarClasloaderFinder.java": {
+   "cat": "jvm",
+   "desc": "Prints the classloader hierarchy and which loader owns each class.",
+   "pinned": false
+  },
+  "gistfile1.py": {
+   "cat": "misc",
+   "desc": "",
+   "pinned": false
+  },
+  "diff-dir.sh": {
+   "cat": "nix",
+   "desc": "[unix] Patching directory: origin to target (exclude .svn dirs)",
+   "pinned": false
+  },
+  "makeffmpeg.sh": {
+   "cat": "nix",
+   "desc": "Script to install new ffmpeg in MACOSX (Mountain Lion)",
+   "pinned": false
+  },
+  "patch.cmd": {
+   "cat": "win",
+   "desc": "[DOS] Patchin any directory",
+   "pinned": false
+  }
+ }
+}

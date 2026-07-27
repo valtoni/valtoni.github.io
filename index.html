@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valtoni Boaventura — working notes, 2012–2026</title>
+<meta name="description" content="Fourteen years of public code: 27 repositories and 64 snippets, from Objective-C in 2012 to Rust and MCP in 2026.">
+<meta property="og:title" content="Valtoni Boaventura — working notes">
+<meta property="og:description" content="Fourteen years of public code: 27 repositories and 64 snippets.">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E7EAE5; --paper-2:#DDE2DB; --card:#F2F4F0;
+  --ink:#131A17; --slate:#5C6B65; --rule:#C4CBC3;
+  --oxide:#1E4C5C; --oxide-lt:#35748A; --brass:#A67C1E;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --gut:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oxide);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;background:rgba(231,234,229,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);
+}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:52px}
+.brand{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none}
+.brand span{color:var(--slate);font-weight:400}
+.topbar nav{margin-left:auto;display:flex;align-items:center;gap:18px}
+.topbar nav a{
+  font-family:var(--mono);font-size:12px;color:var(--slate);
+  text-decoration:none;letter-spacing:.03em;
+}
+.topbar nav a:hover{color:var(--oxide)}
+.langs{display:flex;gap:2px;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.langs button{
+  font-family:var(--mono);font-size:11px;padding:4px 7px;border:0;
+  background:transparent;color:var(--slate);cursor:pointer;letter-spacing:.04em;
+}
+.langs button[aria-pressed=true]{background:var(--oxide);color:var(--paper)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(48px,9vw,104px) 0 0}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--slate);margin:0 0 22px;
+}
+h1{
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(2.6rem,8.4vw,6.1rem);line-height:.94;
+  letter-spacing:-.028em;margin:0;max-width:16ch;
+}
+h1 em{font-style:normal;color:var(--oxide)}
+.lede{
+  max-width:56ch;margin:26px 0 0;font-size:clamp(1rem,1.6vw,1.19rem);
+  color:#28322E;line-height:1.6;
+}
+.counts{
+  display:flex;flex-wrap:wrap;gap:0 34px;margin:30px 0 0;
+  font-family:var(--mono);font-size:13px;color:var(--slate);
+}
+.counts b{color:var(--ink);font-weight:600}
+
+/* ---------- strata (signature) ---------- */
+.strata{margin:clamp(44px,7vw,76px) 0 0;padding-bottom:clamp(40px,6vw,64px)}
+.strata-head{
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:14px;
+}
+.key{display:flex;align-items:center;gap:6px;margin-left:auto;text-transform:none;letter-spacing:.02em}
+.key i{width:9px;height:9px;display:inline-block;border-radius:1px}
+.key i.g{background:var(--oxide)}
+.key i.r{background:var(--brass)}
+.core{
+  display:grid;grid-template-columns:repeat(15,1fr);gap:clamp(3px,.7vw,8px);
+  align-items:end;border-bottom:1px solid var(--ink);padding-bottom:0;
+}
+.yr{
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:none;border:0;padding:0 0 0;cursor:pointer;position:relative;
+  font-family:var(--mono);
+}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;height:clamp(90px,15vw,152px)}
+.seg{width:100%;flex:0 0 auto;transition:opacity .18s ease}
+.seg.g{background:var(--oxide)}
+.seg.r{background:var(--brass)}
+.yr .lbl{
+  font-size:10px;color:var(--slate);padding-top:7px;letter-spacing:.02em;
+  border-top:1px solid transparent;
+}
+.yr:hover .seg,.yr:focus-visible .seg{opacity:.72}
+.yr[aria-pressed=true] .lbl{color:var(--ink);font-weight:600}
+.yr[aria-pressed=true]::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink);
+}
+.yr .tot{
+  font-size:10px;color:var(--slate);text-align:center;padding-bottom:5px;min-height:15px;
+}
+
+/* ---------- filter status ---------- */
+.status{
+  position:sticky;top:52px;z-index:30;background:var(--oxide);color:var(--paper);
+  display:none;
+}
+.status.on{display:block}
+.status .wrap{
+  display:flex;align-items:center;gap:14px;height:42px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.03em;
+}
+.status button{
+  margin-left:auto;background:transparent;border:1px solid rgba(231,234,229,.5);
+  color:var(--paper);font-family:var(--mono);font-size:11px;
+  padding:4px 10px;border-radius:3px;cursor:pointer;letter-spacing:.05em;
+}
+.status button:hover{background:rgba(231,234,229,.16)}
+
+/* ---------- sections ---------- */
+section{padding:clamp(52px,7vw,88px) 0;border-top:1px solid var(--rule)}
+.sec-head{margin-bottom:clamp(26px,4vw,40px)}
+.sec-head h2{
+  font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3.3vw,2.3rem);
+  letter-spacing:-.02em;margin:0;line-height:1.1;
+}
+.sec-head p{margin:9px 0 0;color:var(--slate);max-width:54ch;font-size:.95rem}
+.count-tag{
+  font-family:var(--mono);font-size:11px;color:var(--slate);
+  letter-spacing:.09em;text-transform:uppercase;display:block;margin-bottom:9px;
+}
+
+/* ---------- feature cards ---------- */
+.features{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.feat{
+  background:var(--card);padding:clamp(22px,3.2vw,34px);
+  display:grid;grid-template-columns:1fr;gap:12px;text-decoration:none;
+  transition:background .18s ease;
+}
+.feat:hover{background:#FAFBF8}
+.feat-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.feat h3{
+  font-family:var(--mono);font-weight:600;font-size:clamp(1.05rem,2vw,1.3rem);
+  margin:0;letter-spacing:-.01em;
+}
+.feat:hover h3{color:var(--oxide)}
+.meta{font-family:var(--mono);font-size:11px;color:var(--slate);letter-spacing:.04em}
+.feat p{margin:0;color:#28322E;font-size:.96rem;max-width:70ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--oxide);
+  border:1px solid rgba(30,76,92,.3);border-radius:2px;padding:2px 7px;
+}
+
+/* ---------- toolbox grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule)}
+.cell{background:var(--card);padding:20px 22px;text-decoration:none;display:block;
+  transition:background .18s ease}
+.cell:hover{background:#FAFBF8}
+.cell h4{font-family:var(--mono);font-size:.95rem;font-weight:600;margin:0 0 4px}
+.cell:hover h4{color:var(--oxide)}
+.cell p{margin:7px 0 0;font-size:.87rem;color:var(--slate);line-height:1.5}
+
+/* ---------- snippets ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:26px}
+.chip{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+  padding:6px 12px;border:1px solid var(--rule);background:transparent;
+  border-radius:3px;cursor:pointer;color:var(--slate);
+}
+.chip:hover{border-color:var(--oxide);color:var(--oxide)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.snips{border-top:1px solid var(--rule)}
+.snip{
+  display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;align-items:baseline;
+  padding:13px 4px;border-bottom:1px solid var(--rule);text-decoration:none;
+  transition:background .15s ease;
+}
+.snip:hover{background:var(--card)}
+.snip .d{font-family:var(--mono);font-size:11.5px;color:var(--slate)}
+.snip .n{font-family:var(--mono);font-size:.9rem;font-weight:500;word-break:break-word}
+.snip:hover .n{color:var(--oxide)}
+.snip .x{display:block;font-family:var(--body);font-weight:400;font-size:.87rem;
+  color:var(--slate);margin-top:3px}
+.snip .c{font-family:var(--mono);font-size:10.5px;color:var(--slate);letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap}
+.snip.pin .n::before{content:"\25C6";color:var(--brass);font-size:9px;vertical-align:2px;margin-right:7px}
+.empty{padding:34px 4px;color:var(--slate);font-family:var(--mono);font-size:13px}
+
+/* ---------- long tail ---------- */
+.tail{border-top:1px solid var(--rule)}
+.tail a{
+  display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:baseline;
+  padding:11px 4px;border-bottom:1px solid var(--rule);text-decoration:none;
+}
+.tail a:hover{background:var(--card)}
+.tail .y{font-family:var(--mono);font-size:11.5px;color:var(--slate)}
+.tail .n{font-family:var(--mono);font-size:.88rem;font-weight:500}
+.tail a:hover .n{color:var(--oxide)}
+.tail .x{font-family:var(--body);font-weight:400;color:var(--slate);font-size:.85rem;display:block;margin-top:2px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--ink);padding:44px 0 60px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:baseline;
+  font-family:var(--mono);font-size:12px;color:var(--slate)}
+footer a{color:var(--oxide);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .sig{margin-left:auto}
+
+@media(max-width:720px){
+  .snip{grid-template-columns:66px minmax(0,1fr);gap:12px}
+  .snip .c{grid-column:2;margin-top:4px}
+  .yr .tot{display:none}
+  .topbar nav a.hide-sm{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">valtoni <span>/ Québec</span></a>
+    <nav>
+      <a href="#featured" class="hide-sm" data-i18n="nav1">Featured</a>
+      <a href="#toolbox" class="hide-sm" data-i18n="nav2">Toolbox</a>
+      <a href="#snippets" data-i18n="nav3">Snippets</a>
+      <a href="https://github.com/valtoni">GitHub&nbsp;↗</a>
+      <div class="langs" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true">EN</button>
+        <button data-lang="pt" aria-pressed="false">PT</button>
+        <button data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow" data-i18n="eyebrow">Public archive · 2012 — 2026</p>
+    <h1 data-i18n="h1">Fourteen years of <em>working notes</em>.</h1>
+    <p class="lede" data-i18n="lede">Not a portfolio of products. This is the accumulated output of a working engineer — the tools built to scratch an itch, the scripts kept because the problem came back, and a handful of projects that grew into something real. Objective-C in 2012, Rust and MCP servers in 2026.</p>
+    <p class="counts">
+      <span><b id="c-repos">27</b> <span data-i18n="cRepos">repositories</span></span>
+      <span><b id="c-gists">64</b> <span data-i18n="cGists">snippets</span></span>
+      <span><b>14</b> <span data-i18n="cYears">years</span></span>
+      <span><b>Java · Rust · Shell</b></span>
+    </p>
+
+    <div class="strata">
+      <div class="strata-head">
+        <span data-i18n="strataTitle">Activity by year — click to filter</span>
+        <span class="key">
+          <i class="g"></i><span data-i18n="keyG">snippets</span>
+          <i class="r" style="margin-left:10px"></i><span data-i18n="keyR">repositories</span>
+        </span>
+      </div>
+      <div class="core" id="core" role="group" aria-label="Filter by year"></div>
+    </div>
+  </div>
+
+  <div class="status" id="status">
+    <div class="wrap">
+      <span id="status-text"></span>
+      <button id="clear" data-i18n="clear">Clear filter</button>
+    </div>
+  </div>
+
+  <section id="featured">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="count-tag" data-i18n="tagFeat">The five that carry the weight</span>
+        <h2 data-i18n="hFeat">Projects worth your time</h2>
+        <p data-i18n="pFeat">Each one solves a problem that actually existed, and each one is still standing.</p>
+      </div>
+      <div class="features" id="features"></div>
+    </div>
+  </section>
+
+  <section id="toolbox">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="count-tag" data-i18n="tagTool">Utilities</span>
+        <h2 data-i18n="hTool">The toolbox</h2>
+        <p data-i18n="pTool">Smaller, sharper things — a class finder, a data-size type system, a reactive service, a Gradle plugin.</p>
+      </div>
+      <div class="grid" id="toolbox-grid"></div>
+    </div>
+  </section>
+
+  <section id="snippets">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="count-tag" data-i18n="tagSnip">Gists</span>
+        <h2 data-i18n="hSnip">Snippets that kept earning their place</h2>
+        <p data-i18n="pSnip">Fourteen years of solutions saved because the problem came back. Diamonds mark the ones worth reading first.</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+      <div class="snips" id="snips"></div>
+    </div>
+  </section>
+
+  <section id="tail">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="count-tag" data-i18n="tagTail">Everything else</span>
+        <h2 data-i18n="hTail">The long tail</h2>
+        <p data-i18n="pTail">Experiments, exercises and first attempts. Kept because the trail matters more than any single step on it.</p>
+      </div>
+      <div class="tail" id="tail-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Valtoni Boaventura · Québec, QC</span>
+    <a href="https://github.com/valtoni">github.com/valtoni</a>
+    <a href="https://gist.github.com/valtoni">gists</a>
+    <a href="http://javaltoni.blogspot.com">blog</a>
+    <span class="sig" data-i18n="built">Built from the GitHub API. Updated by hand, on purpose.</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var D = window.ARCHIVE, year = null, cat = 'all', lang = 'en';
+
+  var CATS = {git:'git', keys:'keys & certs', jvm:'jvm', win:'windows',
+              nix:'unix', cloud:'cloud & containers', data:'data & queries', misc:'misc'};
+
+  var I18N = {
+    en:{_items:'items',_empty:'Nothing here for this filter.'}, // page copy lives in the markup
+    pt:{nav1:'Destaques',nav2:'Ferramentas',nav3:'Snippets',
+      eyebrow:'Arquivo público · 2012 — 2026',
+      h1:'Quatorze anos de <em>anotações de trabalho</em>.',
+      lede:'Não é um portfólio de produtos. É o acúmulo de um engenheiro em atividade — as ferramentas feitas para resolver uma coceira, os scripts guardados porque o problema voltou, e alguns projetos que viraram coisa séria. Objective-C em 2012, Rust e servidores MCP em 2026.',
+      cRepos:'repositórios',cGists:'snippets',cYears:'anos',
+      strataTitle:'Atividade por ano — clique para filtrar',keyG:'snippets',keyR:'repositórios',
+      clear:'Limpar filtro',
+      tagFeat:'Os cinco que sustentam a página',hFeat:'Projetos que valem seu tempo',
+      pFeat:'Cada um resolve um problema que existia de verdade, e cada um ainda está de pé.',
+      tagTool:'Utilitários',hTool:'A caixa de ferramentas',
+      pTool:'Coisas menores e mais afiadas — um localizador de classes, um sistema de tipos para tamanhos de dados, um serviço reativo, um plugin Gradle.',
+      tagSnip:'Gists',hSnip:'Snippets que continuaram úteis',
+      pSnip:'Quatorze anos de soluções guardadas porque o problema voltou. Os losangos marcam os que valem ler primeiro.',
+      tagTail:'Todo o resto',hTail:'A cauda longa',
+      pTail:'Experimentos, exercícios e primeiras tentativas. Guardados porque o caminho importa mais do que qualquer passo isolado.',
+      built:'Feito a partir da API do GitHub. Atualizado à mão, de propósito.',
+      _items:'itens',_empty:'Nada aqui com esse filtro.'},
+    fr:{nav1:'Sélection',nav2:'Outils',nav3:'Snippets',
+      eyebrow:'Archive publique · 2012 — 2026',
+      h1:'Quatorze ans de <em>notes de travail</em>.',
+      lede:"Ce n'est pas un portfolio de produits. C'est ce qu'accumule un ingénieur en exercice — les outils bricolés par nécessité, les scripts gardés parce que le problème est revenu, et quelques projets devenus sérieux. Objective-C en 2012, Rust et serveurs MCP en 2026.",
+      cRepos:'dépôts',cGists:'snippets',cYears:'ans',
+      strataTitle:'Activité par année — cliquez pour filtrer',keyG:'snippets',keyR:'dépôts',
+      clear:'Effacer le filtre',
+      tagFeat:'Les cinq qui portent la page',hFeat:'Projets qui valent votre temps',
+      pFeat:'Chacun règle un problème réel, et chacun tient toujours debout.',
+      tagTool:'Utilitaires',hTool:'La boîte à outils',
+      pTool:"Des choses plus petites et plus tranchantes — un chercheur de classes, un système de types pour les tailles de données, un service réactif, un plugin Gradle.",
+      tagSnip:'Gists',hSnip:'Des snippets qui ont fait leurs preuves',
+      pSnip:'Quatorze ans de solutions gardées parce que le problème est revenu. Les losanges signalent ceux à lire en premier.',
+      tagTail:'Tout le reste',hTail:'La longue traîne',
+      pTail:"Essais, exercices et premières tentatives. Gardés parce que le chemin compte plus que chaque pas pris isolément.",
+      built:"Construit à partir de l'API GitHub. Mis à jour à la main, volontairement.",
+      _items:'éléments',_empty:"Rien ici avec ce filtre."}
+  };
+  var DEFAULTS = {};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    DEFAULTS[el.getAttribute('data-i18n')] = el.innerHTML;
+  });
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function gistHref(g){
+    return g.id ? 'https://gist.github.com/valtoni/' + g.id
+                : 'https://gist.github.com/search?q=' + encodeURIComponent('user:valtoni ' + g.file);
+  }
+  var repoHref = function(r){ return 'https://github.com/valtoni/' + r.name; };
+
+  /* ---------- strata ---------- */
+  function drawCore(){
+    var max = 0;
+    D.strata.forEach(function(s){ max = Math.max(max, s.g + s.r); });
+    document.getElementById('core').innerHTML = D.strata.map(function(s){
+      var tot = s.g + s.r;
+      var hg = tot ? (s.g / max * 100) : 0, hr = tot ? (s.r / max * 100) : 0;
+      return '<button class="yr" data-year="' + s.y + '" aria-pressed="false" '
+        + 'aria-label="' + s.y + ': ' + tot + ' items">'
+        + '<span class="tot">' + (tot || '') + '</span>'
+        + '<span class="bar">'
+        + '<span class="seg r" style="height:' + hr + '%"></span>'
+        + '<span class="seg g" style="height:' + hg + '%"></span>'
+        + '</span>'
+        + '<span class="lbl">' + String(s.y).slice(2) + '</span>'
+        + '</button>';
+    }).join('');
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    var t = I18N[lang] || {};
+    var repos = D.repos.filter(function(r){ return year === null || r.year === year; });
+    var gists = D.gists.filter(function(g){
+      return (year === null || g.year === year) && (cat === 'all' || g.cat === cat); });
+
+    document.getElementById('features').innerHTML =
+      repos.filter(function(r){ return r.tier === 1; }).map(function(r){
+        return '<a class="feat" href="' + repoHref(r) + '">'
+          + '<div class="feat-top"><h3>' + esc(r.name) + '</h3>'
+          + '<span class="meta">' + esc(r.lang) + ' · ' + r.year + '</span></div>'
+          + '<p>' + esc(r.desc) + '</p>'
+          + '<div class="tags">' + r.tags.map(function(x){
+              return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>'
+          + '</a>';
+      }).join('') || emptyBox();
+
+    document.getElementById('toolbox-grid').innerHTML =
+      repos.filter(function(r){ return r.tier === 2; }).map(function(r){
+        return '<a class="cell" href="' + repoHref(r) + '">'
+          + '<h4>' + esc(r.name) + '</h4>'
+          + '<span class="meta">' + esc(r.lang) + ' · ' + r.year + '</span>'
+          + '<p>' + esc(r.desc) + '</p></a>';
+      }).join('') || emptyBox();
+
+    document.getElementById('tail-list').innerHTML =
+      repos.filter(function(r){ return r.tier === 3; }).map(function(r){
+        return '<a href="' + repoHref(r) + '"><span class="y">' + r.year + '</span>'
+          + '<span><span class="n">' + esc(r.name) + '</span>'
+          + '<span class="x">' + esc(r.desc) + '</span></span></a>';
+      }).join('') || emptyBox();
+
+    document.getElementById('snips').innerHTML = gists.map(function(g){
+      return '<a class="snip' + (g.pinned ? ' pin' : '') + '" href="' + gistHref(g) + '">'
+        + '<span class="d">' + esc(g.date) + '</span>'
+        + '<span><span class="n">' + esc(g.file)
+        + (g.files.length > 1 ? ' <span class="meta">+' + (g.files.length - 1) + '</span>' : '')
+        + '</span>' + (g.desc ? '<span class="x">' + esc(g.desc) + '</span>' : '') + '</span>'
+        + '<span class="c">' + esc(CATS[g.cat]) + '</span></a>';
+    }).join('') || emptyBox();
+
+    var st = document.getElementById('status');
+    if (year !== null) {
+      st.classList.add('on');
+      document.getElementById('status-text').textContent =
+        year + ' — ' + (repos.length + gists.length) + ' ' + tr('_items');
+    } else { st.classList.remove('on'); }
+
+    document.querySelectorAll('.yr').forEach(function(b){
+      b.setAttribute('aria-pressed', String(Number(b.dataset.year) === year)); });
+    document.querySelectorAll('.chip').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.cat === cat)); });
+  }
+  function tr(k){ var t = I18N[lang] || {}; return t[k] != null ? t[k] : I18N.en[k]; }
+  function emptyBox(){ return '<div class="empty">' + esc(tr('_empty')) + '</div>'; }
+
+  /* ---------- chips ---------- */
+  function drawChips(){
+    var counts = {};
+    D.gists.forEach(function(g){ counts[g.cat] = (counts[g.cat] || 0) + 1; });
+    var html = '<button class="chip" data-cat="all" aria-pressed="true">all · '
+      + D.gists.length + '</button>';
+    Object.keys(CATS).forEach(function(k){
+      if (!counts[k]) return;
+      html += '<button class="chip" data-cat="' + k + '" aria-pressed="false">'
+        + CATS[k] + ' · ' + counts[k] + '</button>';
+    });
+    document.getElementById('chips').innerHTML = html;
+  }
+
+  /* ---------- i18n ---------- */
+  function applyLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    var t = I18N[l] || {};
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      el.innerHTML = (l === 'en') ? DEFAULTS[k] : (t[k] != null ? t[k] : DEFAULTS[k]);
+    });
+    document.querySelectorAll('.langs button').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function(e){
+    var y = e.target.closest('.yr');
+    if (y) { var v = Number(y.dataset.year); year = (year === v) ? null : v; render(); return; }
+    var c = e.target.closest('.chip');
+    if (c) { cat = c.dataset.cat; render(); return; }
+    var l = e.target.closest('.langs button');
+    if (l) { applyLang(l.dataset.lang); render(); return; }
+    if (e.target.closest('#clear')) { year = null; render(); }
+  });
+
+  document.getElementById('c-repos').textContent = D.profile.repos;
+  document.getElementById('c-gists').textContent = D.profile.gists;
+  drawCore(); drawChips(); render();
+})();
+</script>
+</body>
+</html>
