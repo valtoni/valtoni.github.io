@@ -4,8 +4,8 @@ window.ARCHIVE = {
     "name": "Valtoni Boaventura",
     "location": "Québec, QC",
     "since": 2012,
-    "repos": 27,
-    "gists": 56,
+    "repos": 28,
+    "gists": 57,
     "forks": 10
   },
   "strata": [
@@ -81,8 +81,8 @@ window.ARCHIVE = {
     },
     {
       "y": 2026,
-      "g": 1,
-      "r": 4
+      "g": 2,
+      "r": 5
     }
   ],
   "repos": [
@@ -318,6 +318,17 @@ window.ARCHIVE = {
       "stars": 2
     },
     {
+      "name": "valtoni",
+      "year": 2026,
+      "updated": "2026-07-27",
+      "lang": "JavaScript",
+      "desc": "",
+      "tier": 3,
+      "tags": [],
+      "rank": 99,
+      "stars": 0
+    },
+    {
       "name": "javahistory",
       "year": 2025,
       "updated": "2025-01-18",
@@ -451,6 +462,19 @@ window.ARCHIVE = {
       "cat": "nix",
       "pinned": false,
       "id": "ae7e867059c149ef088d01b06c944ee9"
+    },
+    {
+      "file": "iscsi.conf",
+      "files": [
+        "iscsi.conf",
+        "setup-vim1s-iscsi.sh"
+      ],
+      "date": "2026-07-27",
+      "year": 2026,
+      "desc": "An iSCSI target served by tgt and consumed from a Khadas VIM1S: the target definition plus the iscsiadm discovery and login sequence.",
+      "cat": "nix",
+      "pinned": false,
+      "id": "a26b2659fda81248d5b62126dd4f25c7"
     },
     {
       "file": "choco-upgrade-log.ps1",

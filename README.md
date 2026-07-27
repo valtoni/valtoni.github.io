@@ -26,6 +26,8 @@ python3 -m http.server 8000
 | `data.js` | Every project and snippet, as `window.ARCHIVE`. Generated. |
 | `curation.json` | The editorial layer: which tier a repo sits in, the rewritten descriptions, snippet categories, and which snippets are pinned. **This is the file you edit.** |
 | `tools/sync.sh` | Pulls live data from the GitHub API, merges `curation.json` into it, rewrites `data.js`. |
+| `tools/audit-secret-gists.sh` | Dumps every secret gist and flags credential-shaped strings, before you decide to publish any of them. |
+| `tools/fix-secret-gists.sh` | One-time housekeeping: sanitises `iscsi.conf`, fixes the Pokémon Cypher, warns on `resize.sh`, then re-syncs. |
 
 Adding a repo or a gist on GitHub and re-running `sync.sh` is enough — it will appear,
 in tier 3, with its GitHub description. Promote it by adding an entry to `curation.json`.
@@ -38,8 +40,33 @@ in tier 3, with its GitHub description. Promote it by adding an entry to `curati
 ### Secret gists
 
 `sync.sh` excludes gists marked `public: false` and prints them so you can decide.
-The profile counter currently shows 56 public gists while the API returns 64 — run
-`sync.sh` once and it will tell you exactly which ones are secret.
+Eight of the 64 are secret — that is the whole gap between the profile counter and the
+API response.
+
+Before publishing any of them, read them:
+
+```bash
+./tools/audit-secret-gists.sh --keep
+```
+
+It dumps each one and greps for passwords, private keys, AWS and GitHub tokens, IP
+addresses, e-mails and iSCSI IQNs. Reading the eight turned up exactly one credential — `password secretpass` in a tgt
+`iscsi.conf` — and it was missed by the first version of the pattern, which required a
+`=` or `:` after the keyword. In tgt config the separator is a space. The keyword now
+matches on its own.
+
+`tools/fix-secret-gists.sh` walks the cleanup. Note that **editing a gist does not erase
+its revision history**, so the iSCSI one is rebuilt as a new gist and the original
+deleted; it loses its 2024 date in the timeline as a result. And **`gh` cannot change
+gist visibility** — the REST API updates only description and files — so that step is a
+manual click per gist.
+
+**Making a gist public cannot be undone.** GitHub allows secret → public, never the
+reverse. And a secret gist was never private to begin with — anyone with the URL can read
+it — so anything you find in there should be rotated, not merely deleted.
+
+Once a gist is genuinely public, plain `sync.sh` picks it up. `--all` exists only to
+publish links to gists that are still secret, which is almost never what you want.
 
 ### Gist links
 

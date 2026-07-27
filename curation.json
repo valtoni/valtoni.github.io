@@ -288,13 +288,13 @@
   },
   "iscsi.conf": {
    "cat": "nix",
-   "desc": "Install and use iSCSI in vim1s Khada",
-   "pinned": false
+   "pinned": false,
+   "desc": "An iSCSI target served by tgt and consumed from a Khadas VIM1S: the target definition plus the iscsiadm discovery and login sequence."
   },
   "resize.sh": {
    "cat": "nix",
-   "desc": "Resizes an LVM volume.",
-   "pinned": false
+   "pinned": false,
+   "desc": "LVM surgery notes: create a volume group on a new disk, remove a logical volume, extend another. Destructive — pvcreate -ff and wipefs --all, on hardcoded device paths. Read before running."
   },
   "count.awk": {
    "cat": "data",
@@ -303,8 +303,8 @@
   },
   "lets.sh": {
    "cat": "keys",
-   "desc": "Let's encrypt",
-   "pinned": false
+   "pinned": false,
+   "desc": "Issues and renews a Let's Encrypt certificate with acme.sh in manual DNS mode — no DNS provider API token needed."
   },
   "install-portforwards.sh": {
    "cat": "nix",
@@ -318,8 +318,8 @@
   },
   "softethervpn_setup.sh": {
    "cat": "keys",
-   "desc": "Complete SoftEther VPN install on Ubuntu.",
-   "pinned": false
+   "pinned": false,
+   "desc": "Builds SoftEther VPN Server from source on Ubuntu and registers it as a systemd unit. Configuration is deliberately left to the operator."
   },
   "heroes_ordered.R": {
    "cat": "data",
@@ -393,8 +393,8 @@
   },
   "pokemongo-graph.neo4j": {
    "cat": "data",
-   "desc": "Pokémon Go type relationships modelled as a Neo4j graph.",
-   "pinned": false
+   "pinned": true,
+   "desc": "The full Pokémon Go type chart as a property graph: 15 types, SUPER_EFETIVO and POUCO_EFETIVO edges, then Cypher queries that walk it. The clearest small example of graph modelling in this archive."
   },
   "spendee_downloadbutton_csv.js": {
    "cat": "misc",
@@ -428,8 +428,8 @@
   },
   "installdevbit.sh": {
    "cat": "cloud",
-   "desc": "Dev machine ec2",
-   "pinned": false
+   "pinned": false,
+   "desc": "The Bitcoin Core build dependencies on Amazon Linux — boost, libevent, and libdb via --with-incompatible-bdb."
   },
   "Exercise 6.4.lua": {
    "cat": "misc",
@@ -528,8 +528,8 @@
   },
   "change-jvm.sh": {
    "cat": "jvm",
-   "desc": "Change jvm in your enviroment",
-   "pinned": false
+   "pinned": false,
+   "desc": "A Cygwin menu for switching JDKs mid-session, rewriting JAVA_HOME and PATH in place. A period piece — the options include JRockit against BEA WebLogic 9.2 and 10.3."
   },
   "Ipc2014ProblemA.java": {
    "cat": "jvm",
